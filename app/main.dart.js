@@ -70848,7 +70848,7 @@ return A.c(A.jU(o,"Agora n\xe3o","Atualizar",!1,A.bSJ(m),"Nova vers\xe3o do app"
 case 12:s=b?9:11
 break
 case 9:s=13
-return A.c(A.Ib(A.f1("https://alexandrekovaleski.github.io/aleluia-app/#baixar",0,null),B.nV,null),$async$tr)
+return A.c(A.Ib(A.f1("https://partitura-arquipf.github.io/#baixar",0,null),B.nV,null),$async$tr)
 case 13:s=10
 break
 case 11:s=14
