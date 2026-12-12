@@ -185,7 +185,7 @@
   .guia { align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
   .guia__bloco:not([hidden]) + .guia__bloco:not([hidden]) { margin-top: var(--s-7); }
   /* computer: the guide fills the right column beside the button and the questions */
-  @media (min-width: 1024px) { #baixar .guia { grid-row: 1 / span 2; } #baixar .faq-bloco { grid-column: 1 / span 5; align-self: start; } }
+  @media (min-width: 1024px) { #baixar > .wrap > .grid { grid-template-rows: auto 1fr; } #baixar .guia { grid-row: 1 / span 2; } #baixar .faq-bloco { grid-column: 1 / span 5; align-self: start; } }
   .guia h3 { margin: 0 0 var(--s-5); font: var(--display-weight) var(--t-card)/1.3 var(--font-display); letter-spacing: -0.01em; }
   .passos { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: var(--s-4); }
   .passos > li { counter-increment: passo; position: relative; padding-left: 44px; min-height: 30px; line-height: 1.5; }
@@ -198,7 +198,7 @@
   .videos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin-top: var(--s-6); }
   .videos figure { margin: 0; min-width: 0; }
   .videos.videos--largo { grid-template-columns: 1fr; }
-  .video-uso { max-width: 300px; margin: var(--s-5) auto var(--s-7); }
+  .video-uso { max-width: 240px; margin: var(--s-6) 0 0; }
   .video-uso video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #5a0f27; }
   .videos.videos--largo video { aspect-ratio: 16 / 9; }
   .videos video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: var(--r-md, 12px); background: var(--vinho, #5a0f27); }
@@ -319,10 +319,6 @@
         <div class="section-head">
           <h2 id="recursos-h">Cada canto em partitura, cifra ou letra. <span class="muted">Igual ao livro impresso.</span></h2>
         </div>
-        <div class="video-uso">
-          <p class="videos__nome">Veja o app em uso, em 1 minuto</p>
-          <video controls playsinline preload="none" poster="videos/usar-android.jpg" src="videos/usar-android.mp4" aria-label="Vídeo: como usar o Aleluia!"></video>
-        </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
             <h3>Mostra a partitura de cada canto</h3>
@@ -417,7 +413,7 @@
       <div class="grid">
         <div class="span-5">
           <h2 id="baixar-h">O app é grátis para Android e Windows. <span class="muted">No iPhone, use o navegador.</span></h2>
-          <p style="margin-top: var(--s-5)"><span data-os="android windows other">O arquivo vem direto daqui, fora das lojas. Para atualizar, baixe de novo: as listas continuam. </span><span data-os="apple">Abre no Safari, sem instalar nada; dá para deixar na Tela de Início como um app. </span><span data-version>Versão 1.0.8</span>.</p>
+          <p style="margin-top: var(--s-5)"><span data-os="android windows other">O arquivo vem direto daqui, fora das lojas. Para atualizar, baixe de novo: as listas continuam. </span><span data-os="apple">Abre no Safari, sem instalar nada; dá para deixar na Tela de Início como um app. </span><span data-version>Versão 1.0.0</span>.</p>
           <ul class="get">
             <li id="get-android" data-os="android other">
               <span class="ic-tile ic-tile--40"><img class="ic" data-icon="android" src="assets/icons/android.svg" alt="" width="24" height="24" loading="lazy"></span>
@@ -435,6 +431,10 @@
               <a class="btn btn--secondary" href="app/" data-web>Abrir no navegador</a>
             </li>
           </ul>
+          <div class="video-uso">
+            <p class="videos__nome">Veja o app em uso, em 1 minuto</p>
+            <video controls playsinline preload="none" poster="videos/usar-android.jpg" src="videos/usar-android.mp4" aria-label="Vídeo: como usar o Aleluia!"></video>
+          </div>
         </div>
         <!-- passo a passo de instalação: só o do aparelho de quem abriu (num aparelho desconhecido, os três) -->
         <div class="guia span-6 start-7" id="passo-a-passo">
@@ -442,14 +442,14 @@
             <h3>Passo a passo no Android</h3>
             <ol class="passos">
               <li><b>Toque em Baixar para Android</b>, aqui no celular. O navegador baixa o arquivo <code>Aleluia.apk</code>.
-                <span>Se aparecer “Este tipo de arquivo pode danificar seu dispositivo”, toque em <b>Baixar mesmo assim</b>.</span></li>
+                <span>Se aparecer “O arquivo pode ser nocivo”, toque em <b>Fazer o download mesmo assim</b>.</span></li>
               <li><b>Abra o arquivo baixado</b>: toque em <b>Abrir</b> no aviso de download que aparece na parte de baixo da tela.
                 <span>Se o aviso já sumiu, abra o app <b>Arquivos</b> (no Samsung, <b>Meus arquivos</b>), entre em <b>Downloads</b> e toque em <code>Aleluia.apk</code>.</span></li>
               <li><b>Dê a permissão</b>: na primeira vez, o Android avisa que não tem permissão para instalar apps desta fonte. Toque em <b>Configurações</b>.</li>
-              <li><b>Ligue “Permitir desta fonte”</b> e toque na seta de voltar (←).
+              <li><b>Ligue “Permitir desta fonte”</b>. O Android volta sozinho para a instalação (se não voltar, toque na seta de voltar ←).
                 <span>No Samsung o nome é “Permitir desta origem”. No Xiaomi, a verificação de segurança pode levar alguns segundos antes de liberar o botão.</span></li>
               <li><b>Toque em Instalar.</b>
-                <span>Se o Google Play Protect avisar que o app não é conhecido, toque em <b>Mais detalhes</b> e depois em <b>Instalar mesmo assim</b>.</span></li>
+                <span>Se o Google Play Protect recomendar a verificação, toque em <b>Verificar app</b> e, quando ele disser que o app parece seguro, em <b>Instalar</b>.</span></li>
               <li><b>Pronto: toque em Abrir.</b> O Aleluia! fica na tela de apps do celular.
                 <span>Para atualizar, baixe e instale de novo do mesmo jeito: as listas, os tons e os favoritos continuam.</span></li>
             </ol>
