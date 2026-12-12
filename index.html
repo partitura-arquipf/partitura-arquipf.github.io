@@ -205,6 +205,8 @@
   .videos__nome { margin: 0 0 var(--s-2); font: 600 var(--t-small)/1.4 var(--font-text); }
   @media (max-width: 1023px) { .guia { margin-top: var(--s-7); } }
   @media (max-width: 639px) { #baixar { --hm: 2; } .guia { padding: var(--s-5); } }
+  /* com os vídeos, o passo a passo passa de uma tela: a seção cresce com o conteúdo */
+  main > section#baixar { height: auto; min-height: 100vh; min-height: 100svh; }
   #baixar .frame .stage > .at-rise { --ax: calc(50% - 190px); --ay: 48px; }
   @media (max-width: 639px) {
     .get li { grid-template-columns: auto minmax(0, 1fr); }
