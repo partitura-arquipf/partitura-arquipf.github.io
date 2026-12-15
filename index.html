@@ -571,6 +571,33 @@
       if (mine) mine.className = 'btn btn--primary';
     }
 
+    // estatísticas anônimas (sem cookies e sem identificar ninguém): visitas,
+    // de onde vieram, cliques em baixar e vídeos assistidos; vão somadas por dia
+    // para o Supabase do app (função registrar_visita)
+    var origem = '';
+    try { if (document.referrer) { var host = new URL(document.referrer).hostname; if (host !== location.hostname) origem = host; } } catch (e) {}
+    function contar(evento) {
+      try {
+        fetch('https://xmtlcaaxwqifgndhdbui.supabase.co/rest/v1/rpc/registrar_visita', {
+          method: 'POST', keepalive: true,
+          headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhtdGxjYWF4d3FpZmduZGhkYnVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyODQxMjgsImV4cCI6MjExMDg2MDEyOH0.LSDMS9F37HWflDXosStPiKcOja7uAZv9LG6FsOcz2Kc', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pagina: location.pathname, p_evento: evento, p_origem: origem, p_plataforma: platform })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    contar('visita');
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (/\.apk$/.test(href)) contar('baixar:android');
+      else if (/\.exe$/.test(href)) contar('baixar:windows');
+      else if (a.hasAttribute('data-web') || /^app\/?$/.test(href)) contar('abrir_navegador');
+    }, true);
+    document.querySelectorAll('video').forEach(function (v) {
+      v.addEventListener('play', function () { contar('video:' + (v.getAttribute('src') || '').split('/').pop().replace('.mp4', '')); }, { once: true });
+    });
+
     // perguntas: abrir uma fecha a anterior (também onde o navegador não
     // conhece o name="faq"); um link para uma delas abre a resposta
     var faqs = document.querySelectorAll('.perguntas details');

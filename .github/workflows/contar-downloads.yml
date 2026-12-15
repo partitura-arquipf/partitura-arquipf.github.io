@@ -1,0 +1,49 @@
+# Todo dia anota quantas vezes cada arquivo de cada versão foi baixado
+# (o GitHub só guarda o total). O histórico fica no ramo "dados", em
+# downloads.csv: dia,repositorio,versao,arquivo,downloads
+name: Contar downloads
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 6h no horário de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Anotar os downloads de hoje
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin dados >/dev/null; then
+            git checkout -B dados origin/dados
+          else
+            git checkout --orphan dados
+            git rm -rfq .
+            echo "dia,repositorio,versao,arquivo,downloads" > downloads.csv
+          fi
+          dia=$(TZ=America/Sao_Paulo date +%F)
+          # o site novo e o antigo (onde ficaram as versões de teste)
+          for repo in partitura-arquipf/partitura-arquipf.github.io AlexandreKovaleski/aleluia-app; do
+            gh api "repos/$repo/releases" --paginate \
+              --jq '.[] | .tag_name as $t | .assets[] | "\($t),\(.name),\(.download_count)"' |
+              sed "s#^#$dia,$repo,#"
+          done > hoje.csv
+          # roda de novo no mesmo dia: troca as linhas do dia
+          grep -v "^$dia," downloads.csv > novo.csv || true
+          cat hoje.csv >> novo.csv
+          mv novo.csv downloads.csv
+          rm -f hoje.csv
+          git add downloads.csv
+          git diff --cached --quiet || git commit -qm "Downloads de $dia"
+          git push -q origin dados
